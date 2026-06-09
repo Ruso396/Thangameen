@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Pass Authorization header to PHP (required for JWT on Apache/XAMPP)
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Allow CORS preflight
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^ - [L]
+
+# Deny access to includes and config
+RewriteRule ^(includes|config|database|middleware|uploads)/ - [F,L]
+
+# Route API requests (optional central router)
+# Direct file access: /thangameen/api/auth/login.php
